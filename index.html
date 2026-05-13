@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>GenSolutions Internship | Build Something Extraordinary</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#0566d9",
+                        "surface": "#131313",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface-variant": "#353534",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-highest": "#353534",
+                        "tertiary-container": "#919191",
+                        "primary-container": "#a078ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary": "#d0bcff",
+                        "inverse-primary": "#6d3bd7",
+                        "background": "#131313",
+                        "on-primary-fixed-variant": "#5516be",
+                        "on-primary": "#3c0091",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary-container": "#340080",
+                        "on-surface-variant": "#cbc3d7",
+                        "primary-fixed-dim": "#d0bcff",
+                        "outline-variant": "#494454",
+                        "on-secondary-container": "#e6ecff",
+                        "surface-container": "#201f1f",
+                        "surface-dim": "#131313",
+                        "on-error": "#690005",
+                        "surface-tint": "#d0bcff",
+                        "outline": "#958ea0",
+                        "on-secondary": "#002e6a",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-tertiary": "#303030",
+                        "on-primary-fixed": "#23005c",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#d8e2ff",
+                        "tertiary": "#c6c6c6",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-fixed": "#e9ddff",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#2a2a2a",
+                        "surface-bright": "#393939",
+                        "on-secondary-fixed-variant": "#004395",
+                        "secondary": "#adc6ff"
+                    },
+                    spacing: {
+                        "base": "4px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "sm": "16px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "xs": "8px"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-md": ["Geist", "sans-serif"],
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glow-purple {
+            background: radial-gradient(circle at 50% 50%, rgba(160, 120, 255, 0.15) 0%, transparent 70%);
+        }
+
+        .glow-blue {
+            background: radial-gradient(circle at 50% 50%, rgba(5, 102, 217, 0.15) 0%, transparent 70%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #d0bcff 0%, #adc6ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #6d3bd7 0%, #0566d9 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .primary-gradient-btn:hover {
+            box-shadow: 0 0 30px rgba(109, 59, 215, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @keyframes subtle-pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(109, 59, 215, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 20px 5px rgba(109, 59, 215, 0.2);
+            }
+        }
+
+        .pulse-cta {
+            animation: subtle-pulse 3s infinite;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+            margin: 32px 0;
+        }
+
+        @media (min-width: 768px) {
+            .section-divider {
+                margin: 48px 0;
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .mobile-sticky-cta {
+            display: none;
+        }
+
+        @media (max-width: 767px) {
+            .mobile-sticky-cta {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 12px 16px;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(16px);
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                z-index: 40;
+                justify-content: center;
+            }
+
+            body {
+                padding-bottom: 80px;
+            }
+        }
+
+        .countdown-box {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+
+        .trust-badge {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="dark font-body-md text-on-background selection:bg-primary selection:text-on-primary">
+    <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-2xl border-b border-white/[0.1]">
+        <div class="flex justify-between items-center w-full px-4 sm:px-6 md:px-8 py-3 max-w-container-max mx-auto">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-lg">rocket_launch</span>
+                </div>
+                <div class="font-display-lg text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-on-surface">GenSolutions</div>
+            </div>
+
+            <nav class="hidden md:flex gap-6 lg:gap-8 items-center">
+                <a class="font-label-md text-on-surface-variant hover:text-primary transition-colors"
+                    href="#why">Why Us</a>
+                <a class="font-label-md text-on-surface-variant hover:text-primary transition-colors"
+                    href="#roles">Roles</a>
+                <a class="font-label-md text-on-surface-variant hover:text-primary transition-colors"
+                    href="#values">Our Values</a>
+                <a class="font-label-md text-on-surface-variant hover:text-primary transition-colors"
+                    href="#benefits">Benefits</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="https://forms.gle/YR94K4iXv1qgq5d26" target="_blank"
+                    class="hidden md:inline-block primary-gradient-btn text-white px-5 py-2.5 rounded-xl font-label-md hover:scale-95 duration-150 transition-all min-h-[44px] min-w-[44px] font-semibold">Apply
+                    Now</a>
+                <button id="menu-btn" class="md:hidden text-on-surface p-3 rounded-lg hover:bg-white/5 min-h-[44px] min-w-[44px]">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 right-0 bg-surface/98 backdrop-blur-2xl border-b border-white/[0.1] p-6 flex flex-col gap-5">
+            <a class="font-label-md text-xl text-on-surface-variant hover:text-primary transition-colors py-2" href="#why"
+                onclick="closeMobileMenu()">Why Us</a>
+            <a class="font-label-md text-xl text-on-surface-variant hover:text-primary transition-colors py-2" href="#roles"
+                onclick="closeMobileMenu()">Roles</a>
+            <a class="font-label-md text-xl text-on-surface-variant hover:text-primary transition-colors py-2"
+                href="#values" onclick="closeMobileMenu()">Our Values</a>
+            <a class="font-label-md text-xl text-on-surface-variant hover:text-primary transition-colors py-2"
+                href="#benefits" onclick="closeMobileMenu()">Benefits</a>
+            <a href="https://forms.gle/YR94K4iXv1qgq5d26" target="_blank"
+                class="primary-gradient-btn text-center px-6 py-4 rounded-xl font-bold text-white shadow-xl mt-2 min-h-[48px]">Apply
+                Now</a>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-12 px-4 sm:px-6 relative">
+        <div class="absolute top-0 left-[-10%] w-[80%] h-[80%] glow-purple -z-10 opacity-40"></div>
+        <div class="absolute bottom-0 right-[-10%] w-[80%] h-[80%] glow-blue -z-10 opacity-40"></div>
+
+        <div class="max-w-container-max mx-auto flex flex-col py-6">
+
+            <section class="text-center mb-12 mt-8 pt-4 md:pt-8">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 font-label-md mb-6 md:mb-8">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                    🔥 ONLY 20 SPOTS LEFT • APPLICATIONS CLOSE SOON
+                </div>
+                
+                <h1
+                    class="font-display-lg text-3xl sm:text-4xl md:text-5xl lg:text-7xl mb-5 md:mb-6 tracking-tight font-extrabold leading-[1.15]">
+                    Stop Doing <span class="text-gray-500 line-through">Coffee Runs</span>. 
+                    <br />Start <span class="gradient-text">Building History</span>.
+                </h1>
+                
+                <h2
+                    class="text-base sm:text-lg md:text-xl lg:text-2xl text-on-surface-variant mb-6 md:mb-8 max-w-3xl mx-auto font-medium leading-relaxed">
+                    Most internships teach you how to <strong class="text-on-surface">follow</strong>. 
+                    This one teaches you how to <strong class="gradient-text">lead</strong>.
+                </h2>
+
+                <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-8 md:mb-10">
+                    <div class="trust-badge glass-panel px-5 py-3 rounded-xl flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">verified</span>
+                        <span class="font-semibold text-sm md:text-base">Live Production</span>
+                    </div>
+                    <div class="trust-badge glass-panel px-5 py-3 rounded-xl flex items-center gap-3" style="animation-delay: 0.1s">
+                        <span class="material-symbols-outlined text-secondary">school</span>
+                        <span class="font-semibold text-sm md:text-base">Founder Mentorship</span>
+                    </div>
+                    <div class="trust-badge glass-panel px-5 py-3 rounded-xl flex items-center gap-3" style="animation-delay: 0.2s">
+                        <span class="material-symbols-outlined text-green-400">workspace_premium</span>
+                        <span class="font-semibold text-sm md:text-base">Certificate</span>
+                    </div>
+                </div>
+
+                <p class="max-w-2xl mx-auto text-sm md:text-base text-on-surface-variant mb-8">
+                    Join 20 exceptional interns building transformative products. 
+                    No fetching coffee. Just shipping code, analyzing markets, and making real impact.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="https://forms.gle/YR94K4iXv1qgq5d26" target="_blank"
+                        class="primary-gradient-btn pulse-cta px-8 sm:px-10 md:px-12 py-4.5 rounded-full font-bold text-white text-base sm:text-lg shadow-2xl min-h-[52px] flex items-center justify-center gap-2">
+                        Secure Your Spot <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a href="#why"
+                        class="glass-panel px-8 sm:px-10 md:px-12 py-4.5 rounded-full font-label-md text-on-surface hover:bg-white/10 transition-all font-semibold min-h-[52px]">
+                        See Why This Is Different
+                    </a>
+                </div>
+
+                <div class="mt-8 md:mt-10">
+                    <p class="text-xs md:text-sm text-on-surface-variant mb-3 opacity-70">⏱️ Time is running out</p>
+                    <div class="flex justify-center gap-3">
+                        <div class="countdown-box px-4 py-3 rounded-xl text-center min-w-[70px]">
+                            <div class="text-2xl md:text-3xl font-bold text-red-400" id="days">07</div>
+                            <div class="text-xs text-red-300">Days</div>
+                        </div>
+                        <div class="countdown-box px-4 py-3 rounded-xl text-center min-w-[70px]">
+                            <div class="text-2xl md:text-3xl font-bold text-red-400" id="hours">23</div>
+                            <div class="text-xs text-red-300">Hours</div>
+                        </div>
+                        <div class="countdown-box px-4 py-3 rounded-xl text-center min-w-[70px]">
+                            <div class="text-2xl md:text-3xl font-bold text-red-400" id="minutes">45</div>
+                            <div class="text-xs text-red-300">Minutes</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <section id="why" class="mb-12 md:mb-16">
+                <div class="text-center mb-8 md:mb-12">
+                    <p class="text-primary font-semibold mb-2">THE DIFFERENCE</p>
+                    <h3 class="text-2xl md:text-3xl lg:text-5xl font-bold mb-3 gradient-text">This Isn't An Internship. It's A <span class="text-on-surface">Launchpad</span>.</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+                    <div class="glass-panel p-6 md:p-7 rounded-2xl card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-4">
+                            <span class="material-symbols-outlined text-red-400 text-2xl">local_cafe</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-on-surface">❌ No Coffee Runs</h4>
+                        <p class="text-sm md:text-base text-on-surface-variant">You're not here to fetch drinks. You're here to ship products that real users will interact with.</p>
+                    </div>
+                    <div class="glass-panel p-6 md:p-7 rounded-2xl card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mb-4">
+                            <span class="material-symbols-outlined text-green-400 text-2xl">deployed_code</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-on-surface">✅ Real Production</h4>
+                        <p class="text-sm md:text-base text-on-surface-variant">Your code goes live. Your research drives decisions. Your work matters from Day 1.</p>
+                    </div>
+                    <div class="glass-panel p-6 md:p-7 rounded-2xl card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                            <span class="material-symbols-outlined text-primary text-2xl">psychology</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-on-surface">✅ Direct Mentorship</h4>
+                        <p class="text-sm md:text-base text-on-surface-variant">Weekly 1:1s with the founder. No middlemen. Just raw, unfiltered guidance.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <section id="roles" class="mb-12 md:mb-16">
+                <div class="text-center mb-8 md:mb-12">
+                    <p class="text-primary font-semibold mb-2">CHOOSE YOUR PATH</p>
+                    <h3 class="text-2xl md:text-3xl lg:text-5xl font-bold mb-3 gradient-text">Two Tracks. One Mission.</h3>
+                    <p class="text-on-surface-variant max-w-xl mx-auto text-sm md:text-base">Pick the path that matches your superpower</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                    <div
+                        class="glass-panel p-6 md:p-7 lg:p-8 rounded-2xl flex flex-col gap-5 transition-all duration-300 card-hover border-primary/10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-bold">Development Sprint</h3>
+                                <span class="text-xs text-primary font-semibold">10 SPOTS ONLY</span>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant leading-relaxed text-sm md:text-base">Build high-performance products with modern stacks. Scalable architecture, seamless UI/UX, and complex workflows.</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm md:text-base">
+                                <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                                <span>Full-Stack Development</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm md:text-base">
+                                <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                                <span>AI-Powered Features</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm md:text-base">
+                                <span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                                <span>Scalable Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="glass-panel p-6 md:p-7 lg:p-8 rounded-2xl flex flex-col gap-5 transition-all duration-300 card-hover border-secondary/10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-secondary text-3xl">analytics</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-bold">Research & Growth</h3>
+                                <span class="text-xs text-secondary font-semibold">10 SPOTS ONLY</span>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant leading-relaxed text-sm md:text-base">Map markets, analyze deep data, and execute growth strategies that move the needle.</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm md:text-base">
+                                <span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+                                <span>Deep Market Research</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm md:text-base">
+                                <span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+                                <span>Growth Strategy</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm md:text-base">
+                                <span class="material-symbols-outlined text-secondary text-lg">check_circle</span>
+                                <span>Ecosystem Mapping</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <section id="values"
+                class="glass-panel p-6 md:p-7 lg:p-8 rounded-3xl mb-12 md:mb-16 border-white/[0.04] bg-surface-container-low overflow-hidden relative">
+                <div class="absolute top-0 right-0 p-6 md:p-8 opacity-10 hidden md:block">
+                    <span class="material-symbols-outlined text-[80px] md:text-[120px]">favorite</span>
+                </div>
+                <div class="text-center mb-8 md:mb-10 relative z-10">
+                    <p class="text-primary font-semibold mb-2">OUR DNA</p>
+                    <h3 class="text-2xl md:text-3xl lg:text-5xl font-bold gradient-text mb-3">What We Stand For</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 lg:gap-8 max-w-5xl mx-auto relative z-10">
+                    <div class="space-y-5 md:space-y-6">
+                        <div class="border-l-4 border-primary pl-4 md:pl-6">
+                            <h4 class="text-xs sm:text-sm font-bold uppercase tracking-widest text-on-surface mb-2">🚀 EXCELLENCE</h4>
+                            <p class="text-on-surface-variant leading-relaxed text-sm md:text-base">We don't settle for "good enough." We chase exceptional in everything we build. Mediocrity has no place here.</p>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-4 md:pl-6">
+                            <h4 class="text-xs sm:text-sm font-bold uppercase tracking-widest text-on-surface mb-2">💡 INNOVATION</h4>
+                            <p class="text-on-surface-variant leading-relaxed text-sm md:text-base">We question assumptions. We challenge the status quo. If something can be done better, we're the ones to do it.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-5 md:space-y-6">
+                        <div class="border-l-4 border-secondary pl-4 md:pl-6">
+                            <h4 class="text-xs sm:text-sm font-bold uppercase tracking-widest text-on-surface mb-2">🤝 INTEGRITY</h4>
+                            <p class="text-on-surface-variant leading-relaxed text-sm md:text-base">We do what we say. We own our mistakes. Transparency isn't a buzzword—it's how we operate every single day.</p>
+                        </div>
+                        <div class="border-l-4 border-primary pl-4 md:pl-6">
+                            <h4 class="text-xs sm:text-sm font-bold uppercase tracking-widest text-on-surface mb-2">🌍 IMPACT</h4>
+                            <p class="text-on-surface-variant leading-relaxed text-sm md:text-base">We build things that matter. Products that create real value, solve real problems, and leave a lasting positive mark.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mt-8 md:mt-10 max-w-4xl mx-auto">
+                    <div class="glass-panel p-4 rounded-xl text-center">
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
+                            <span class="material-symbols-outlined text-primary">speed</span>
+                        </div>
+                        <h4 class="text-sm font-bold mb-1">Move Fast</h4>
+                        <p class="text-xs text-on-surface-variant">Speed with direction</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl text-center">
+                        <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center mx-auto mb-2">
+                            <span class="material-symbols-outlined text-secondary">lightbulb</span>
+                        </div>
+                        <h4 class="text-sm font-bold mb-1">Think Deep</h4>
+                        <p class="text-xs text-on-surface-variant">First principles thinking</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl text-center">
+                        <div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center mx-auto mb-2">
+                            <span class="material-symbols-outlined text-green-400">handshake</span>
+                        </div>
+                        <h4 class="text-sm font-bold mb-1">Lift Others</h4>
+                        <p class="text-xs text-on-surface-variant">Success is shared</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <section id="benefits" class="mb-12 md:mb-16">
+                <div class="text-center mb-8 md:mb-12">
+                    <p class="text-primary font-semibold mb-2">WHAT YOU GET</p>
+                    <h3 class="text-2xl md:text-3xl lg:text-5xl font-bold mb-3 gradient-text">Invest In Yourself. We'll Match It.</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
+                    <div class="glass-panel p-5 md:p-6 rounded-2xl flex items-start gap-3 hover:bg-white/5 transition-all card-hover">
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary">rocket_launch</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-sm md:text-base">Live Deployment</h4>
+                            <p class="text-xs sm:text-sm text-on-surface-variant">Your code reaches real users. Build a portfolio that speaks volumes.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-5 md:p-6 rounded-2xl flex items-start gap-3 hover:bg-white/5 transition-all card-hover">
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary">psychology</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-sm md:text-base">Founder Access</h4>
+                            <p class="text-xs sm:text-sm text-on-surface-variant">Weekly 1:1s. No filters. Just straight talk from someone who's been there.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-5 md:p-6 rounded-2xl flex items-start gap-3 hover:bg-white/5 transition-all card-hover">
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary">workspace_premium</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-sm md:text-base">Credentials</h4>
+                            <p class="text-xs sm:text-sm text-on-surface-variant">Official certificate + performance letter that actually means something.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-5 md:p-6 rounded-2xl flex items-start gap-3 hover:bg-white/5 transition-all card-hover">
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary">distance</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-sm md:text-base">100% Remote</h4>
+                            <p class="text-xs sm:text-sm text-on-surface-variant">Work from anywhere. We judge by output, not location.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-5 md:p-6 rounded-2xl flex items-start gap-3 hover:bg-white/5 transition-all card-hover">
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary">groups</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-sm md:text-base">Founding Team Potential</h4>
+                            <p class="text-xs sm:text-sm text-on-surface-variant">Top performers get a shot at the core team. This could be your big break.</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-5 md:p-6 rounded-2xl flex items-start gap-3 hover:bg-white/5 transition-all card-hover">
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-primary">bolt</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-sm md:text-base">Rapid Growth</h4>
+                            <p class="text-xs sm:text-sm text-on-surface-variant">Learn more in 8 weeks than most learn in a semester. Guaranteed.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <section id="process" class="mb-12 md:mb-16 text-center">
+                <p class="text-primary font-semibold mb-2">THE PATH</p>
+                <h3 class="text-2xl md:text-3xl lg:text-5xl font-bold mb-8 md:mb-10 lg:mb-12 gradient-text">4 Simple Steps. Zero Guesswork.</h3>
+                <div class="flex flex-col md:flex-row justify-center gap-8 md:gap-0 max-w-4xl mx-auto relative">
+                    <div class="hidden md:block absolute top-8 left-[10%] right-[10%] h-[2px] bg-outline-variant/30"></div>
+
+                    <div class="flex flex-col items-center gap-2 relative z-10 md:w-1/4 px-4">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-primary flex items-center justify-center font-bold text-xl text-primary bg-surface mb-2">1</div>
+                        <h4 class="font-bold text-base sm:text-lg">Apply</h4>
+                        <p class="text-xs sm:text-sm text-on-surface-variant opacity-70">2-min form</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 relative z-10 md:w-1/4 px-4">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-primary/50 flex items-center justify-center font-bold text-xl text-primary/80 bg-surface mb-2">2</div>
+                        <h4 class="font-bold text-base sm:text-lg">Review</h4>
+                        <p class="text-xs sm:text-sm text-on-surface-variant opacity-70">We read every app</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 relative z-10 md:w-1/4 px-4">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-secondary/50 flex items-center justify-center font-bold text-xl text-secondary/80 bg-surface mb-2">3</div>
+                        <h4 class="font-bold text-base sm:text-lg">Sprint Task</h4>
+                        <p class="text-xs sm:text-sm text-on-surface-variant opacity-70">Short challenge</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 relative z-10 md:w-1/4 px-4">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-secondary flex items-center justify-center font-bold text-xl text-secondary bg-surface mb-2 shadow-lg shadow-secondary/20">4</div>
+                        <h4 class="font-bold text-base sm:text-lg">Onboard</h4>
+                        <p class="text-xs sm:text-sm text-on-surface-variant opacity-70">Start building</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="glass-panel p-6 md:p-8 lg:p-10 rounded-3xl text-center relative overflow-hidden">
+                <div class="absolute inset-0 glow-purple -z-10 opacity-40"></div>
+                <h4 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                    Don't Let This Opportunity <span class="gradient-text">Slip Away</span>
+                </h4>
+                <p class="text-sm md:text-base lg:text-lg text-on-surface-variant mb-6 md:mb-8 max-w-2xl mx-auto">
+                    Most people wait for the "perfect" moment. The perfect moment is right now. 
+                    In 5 years, you'll wish you started today.
+                </p>
+                <a href="https://forms.gle/YR94K4iXv1qgq5d26" target="_blank"
+                    class="primary-gradient-btn pulse-cta px-10 sm:px-12 md:px-16 py-5 rounded-full font-bold text-white text-base sm:text-lg md:text-xl shadow-2xl min-h-[56px] inline-flex items-center gap-2">
+                    Apply Now — It Takes 2 Minutes <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+                <p class="text-xs md:text-sm text-on-surface-variant mt-4 opacity-70">
+                    No obligations. No risk. Just potential.
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <div class="mobile-sticky-cta">
+        <a href="https://forms.gle/YR94K4iXv1qgq5d26" target="_blank"
+            class="primary-gradient-btn pulse-cta w-full py-4.5 rounded-xl font-bold text-white text-center shadow-xl flex items-center justify-center gap-2 min-h-[52px]">
+            Apply Now — 20 Spots Left <span class="material-symbols-outlined text-xl">arrow_forward</span>
+        </a>
+    </div>
+
+    <footer class="w-full mt-12 md:mt-16 border-t border-white/[0.05] bg-surface py-6 md:py-8">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center w-full px-4 md:px-8 max-w-container-max mx-auto gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-sm">rocket_launch</span>
+                </div>
+                <div class="font-bold text-lg md:text-xl text-on-surface">GenSolutions</div>
+            </div>
+            <div class="text-xs md:text-sm text-on-tertiary-fixed-variant text-center">© 2024 GenSolutions AI. Engineering the future.</div>
+            <div class="flex gap-4 md:gap-6">
+                <a class="text-xs md:text-sm text-on-tertiary-fixed-variant hover:text-primary transition-colors min-h-[44px] min-w-[44px] flex items-center"
+                    href="#">LinkedIn</a>
+                <a class="text-xs md:text-sm text-on-tertiary-fixed-variant hover:text-primary transition-colors min-h-[44px] min-w-[44px] flex items-center"
+                    href="#">Twitter</a>
+                <a class="text-xs md:text-sm text-on-tertiary-fixed-variant hover:text-primary transition-colors min-h-[44px] min-w-[44px] flex items-center"
+                    href="#">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const deadline = new Date();
+            deadline.setDate(deadline.getDate() + 7);
+            
+            const diff = deadline - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+    </script>
+
+</body>
+
+</html>
